@@ -1,0 +1,438 @@
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller: Carta de Motivación 4DLL</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Merriweather:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+/* 1. CONFIGURACIÓN GENERAL */
+:root {
+    --primary: #0f172a; /* Azul noche muy oscuro */
+    --accent: #3b82f6;  /* Azul brillante profesional */
+    --highlight: #f59e0b; /* Amarillo para detalles */
+    --bg-light: #f8fafc;
+    --text-main: #334155;
+    --paper: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 40px;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+}
+
+/* 2. CONTENEDOR DE LA DIAPOSITIVA */
+.slide-container {
+    background-color: var(--paper);
+    width: 1280px;
+    height: 720px;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    padding: 60px;
+}
+
+/* 3. ELEMENTOS COMUNES */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 20px;
+}
+
+.brand {
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.module-tag {
+    background: var(--primary);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+h1 {
+    font-size: 64px;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 0 0 20px 0;
+    line-height: 1.1;
+}
+
+h2 {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 0;
+}
+
+p, li {
+    font-size: 20px;
+    line-height: 1.6;
+    color: #475569;
+}
+
+/* 4. LAYOUTS ESPECÍFICOS */
+
+/* PORTADA */
+.hero-slide {
+    background: linear-gradient(135deg, var(--primary) 0%, #1e293b 100%);
+    color: white;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-slide h1 { color: white; }
+.hero-slide p { color: #94a3b8; font-size: 28px; font-weight: 300; }
+.hero-icon { font-size: 120px; color: var(--accent); margin-bottom: 40px; }
+
+/* OBJETIVOS (3 Cards) */
+.objectives-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    height: 100%;
+    align-items: center;
+}
+
+.obj-card {
+    background: var(--bg-light);
+    border: 1px solid #e2e8f0;
+    padding: 40px 30px;
+    border-radius: 12px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.obj-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+.obj-icon { font-size: 48px; color: var(--accent); margin-bottom: 20px; }
+.obj-title { font-weight: 700; font-size: 24px; margin-bottom: 10px; color: var(--primary); }
+
+/* LA CARTA DESASTROSA (Split Screen) */
+.split-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 50px;
+    height: 100%;
+}
+
+.letter-paper {
+    background: #fff;
+    border: 1px solid #ddd;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.05);
+    padding: 40px;
+    font-family: 'Merriweather', serif;
+    font-size: 18px;
+    color: #881337; /* Rojo oscuro para indicar error */
+    position: relative;
+    transform: rotate(-1deg);
+}
+
+.letter-paper::before {
+    content: "BORRADOR DE DANI";
+    position: absolute;
+    top: -15px;
+    left: 20px;
+    background: #ef4444;
+    color: white;
+    padding: 5px 15px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    transform: rotate(1deg);
+}
+
+.error-list ul { list-style: none; padding: 0; }
+.error-list li {
+    margin-bottom: 25px;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+.check-icon { color: #ef4444; font-size: 24px; margin-top: 3px; }
+
+/* ESTRUCTURA (Timeline Vertical) */
+.structure-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 20px 0;
+}
+
+.structure-item {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: var(--bg-light);
+    padding: 20px 30px;
+    border-radius: 10px;
+    border-left: 6px solid var(--accent);
+}
+
+.step-num {
+    font-size: 40px;
+    font-weight: 800;
+    color: #cbd5e1;
+    min-width: 60px;
+}
+
+/* TALLER (2 Opciones) */
+.options-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    height: 100%;
+    margin-top: 20px;
+}
+
+.option-card {
+    border-radius: 16px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.opt-a { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); }
+.opt-b { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+
+.opt-title { font-size: 32px; font-weight: 800; margin-bottom: 15px; }
+.opt-icon { position: absolute; bottom: -20px; right: -20px; font-size: 150px; opacity: 0.2; }
+
+/* AI PROMPT (Code block style) */
+.prompt-box {
+    background: #1e293b;
+    color: #a5f3fc;
+    padding: 40px;
+    border-radius: 12px;
+    font-family: monospace;
+    font-size: 24px;
+    margin-top: 40px;
+    position: relative;
+    border: 1px solid #334155;
+}
+
+.prompt-box::before {
+    content: "PROMPT PARA IA";
+    position: absolute;
+    top: -15px;
+    left: 20px;
+    background: var(--accent);
+    color: white;
+    padding: 5px 15px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* CHECKLIST */
+.checklist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+.check-item {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    padding: 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #166534;
+    font-weight: 600;
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- DIAPOSITIVA 1: PORTADA -->
+    <div class="slide-container hero-slide">
+        <i class="fa-solid fa-paper-plane hero-icon"></i>
+        <h1>El Arte de la Carta de Motivación</h1>
+        <p>Taller de Escritura Profesional | Clase 4DLL</p>
+        <div style="margin-top: 60px; font-size: 16px; opacity: 0.8; letter-spacing: 2px; text-transform: uppercase;">Módulo 2: Orientación Laboral</div>
+    </div>
+
+    <!-- DIAPOSITIVA 2: OBJETIVOS -->
+    <div class="slide-container">
+        <div class="header">
+            <div class="brand"><i class="fa-solid fa-bullseye"></i> Objetivos</div>
+            <span class="module-tag">Hoy aprenderemos</span>
+        </div>
+        <div class="objectives-grid">
+            <div class="obj-card">
+                <i class="fa-solid fa-scale-balanced obj-icon"></i>
+                <div class="obj-title">Pragmático</div>
+                <p>Distinguir entre registro formal (empresa) e informal (amigos). ¡Adiós al "hola gente"!</p>
+            </div>
+            <div class="obj-card">
+                <i class="fa-solid fa-layer-group obj-icon"></i>
+                <div class="obj-title">Estructural</div>
+                <p>Dominar las 4 partes fijas: Encabezado, Gancho, Cuerpo y Cierre.</p>
+            </div>
+            <div class="obj-card">
+                <i class="fa-solid fa-wand-magic-sparkles obj-icon"></i>
+                <div class="obj-title">Digital / IA</div>
+                <p>Usar la IA como asistente de edición para pulir el tono, no para escribir desde cero.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 3: LA CARTA DESASTROSA -->
+    <div class="slide-container">
+        <div class="header">
+            <div class="brand"><i class="fa-solid fa-magnifying-glass"></i> Fase 1: Detectives</div>
+            <span class="module-tag">Encuentra 5 errores</span>
+        </div>
+        <div class="split-layout">
+            <div class="letter-paper">
+                <p><strong>Hola a todos:</strong></p>
+                <p>Os escribo porque he visto vuestro anuncio en Insta y <strong>me ha molado mazo</strong> el rollo que lleváis. La verdad es que necesito pasta para el verano y este curro me pilla cerca de casa.</p>
+                <p>Soy <strong>un hacha</strong> con los ordenadores y aprendo súper rápido, así que no os voy a dar problemas.</p>
+                <p>Bueno, ya me decís algo si eso.</p>
+                <p><strong>Chao,</strong><br>Dani</p>
+            </div>
+            <div class="error-list">
+                <h3>Errores a buscar:</h3>
+                <ul>
+                    <li><i class="fa-solid fa-xmark check-icon"></i> Saludos inadecuados ("Hola a todos").</li>
+                    <li><i class="fa-solid fa-xmark check-icon"></i> Coloquialismos ("molado mazo", "hacha").</li>
+                    <li><i class="fa-solid fa-xmark check-icon"></i> Estructura caótica.</li>
+                    <li><i class="fa-solid fa-xmark check-icon"></i> Egocentrismo (solo habla de lo que él quiere).</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 4: EL ESQUELETO PERFECTO -->
+    <div class="slide-container">
+        <div class="header">
+            <div class="brand"><i class="fa-solid fa-bone"></i> Fase 2: El Esqueleto</div>
+            <span class="module-tag">Estructura Ideal</span>
+        </div>
+        <div class="structure-container">
+            <div class="structure-item">
+                <div class="step-num">01</div>
+                <div>
+                    <strong style="font-size: 24px; color: var(--primary);">El Gancho (El "Por qué")</strong>
+                    <p style="margin: 5px 0 0;">Motivo de la carta + Puesto solicitado. Capta la atención.</p>
+                </div>
+            </div>
+            <div class="structure-item">
+                <div class="step-num">02</div>
+                <div>
+                    <strong style="font-size: 24px; color: var(--primary);">El Match (El "Yo")</strong>
+                    <p style="margin: 5px 0 0;">Mis competencias clave y experiencias. ¿Qué aporto?</p>
+                </div>
+            </div>
+            <div class="structure-item">
+                <div class="step-num">03</div>
+                <div>
+                    <strong style="font-size: 24px; color: var(--primary);">El Valor (El "Nosotros")</strong>
+                    <p style="margin: 5px 0 0;">Por qué encajo en ESTA empresa específica (investigación).</p>
+                </div>
+            </div>
+            <div class="structure-item">
+                <div class="step-num">04</div>
+                <div>
+                    <strong style="font-size: 24px; color: var(--primary);">La Llamada (Cierre)</strong>
+                    <p style="margin: 5px 0 0;">Solicitud de entrevista + "Atentamente".</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 5: TU TURNO -->
+    <div class="slide-container">
+        <div class="header">
+            <div class="brand"><i class="fa-solid fa-pen-nib"></i> Fase 3: Tu Turno</div>
+            <span class="module-tag">Elige tu aventura</span>
+        </div>
+        <h2 style="text-align: center; margin-bottom: 30px;">Escribe un borrador de 100-120 palabras</h2>
+        <div class="options-container">
+            <div class="option-card opt-a">
+                <div class="opt-title">Opción A: Tech & Start-up</div>
+                <p>Solicitas una beca Erasmus+ de prácticas en una empresa joven de tecnología en Valencia.</p>
+                <p><strong>Clave:</strong> Dinamismo, innovación, inglés/español.</p>
+                <i class="fa-solid fa-rocket opt-icon"></i>
+            </div>
+            <div class="option-card opt-b">
+                <div class="opt-title">Opción B: Cultura & Cine</div>
+                <p>Solicitas coordinar un equipo de voluntarios en el Festival de Cine de San Sebastián.</p>
+                <p><strong>Clave:</strong> Organización, trato con la gente, pasión por el cine.</p>
+                <i class="fa-solid fa-film opt-icon"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 6: EL TOQUE IA -->
+    <div class="slide-container">
+        <div class="header">
+            <div class="brand"><i class="fa-solid fa-robot"></i> Fase 4: Pulido con IA</div>
+            <span class="module-tag">Ampliación</span>
+        </div>
+        <p>Una vez tengas tu borrador, usa este prompt para mejorarlo sin perder tu esencia:</p>
+        
+        <div class="prompt-box">
+            "Actúa como un experto en Recursos Humanos. Revisa esta carta de motivación, mejora el registro para hacerlo más profesional y sugiere un sinónimo más impactante para los adjetivos repetidos. No cambies el sentido del texto."
+        </div>
+        <div style="text-align: center; margin-top: 40px;">
+            <i class="fa-brands fa-google" style="font-size: 40px; margin: 0 20px; color: #4285F4;"></i>
+            <i class="fa-solid fa-bolt" style="font-size: 40px; margin: 0 20px; color: #10a37f;"></i>
+        </div>
+    </div>
+
+    <!-- DIAPOSITIVA 7: CHECKLIST -->
+    <div class="slide-container">
+        <div class="header">
+            <div class="brand"><i class="fa-solid fa-clipboard-check"></i> Lista de Cotejo</div>
+            <span class="module-tag">Autoevaluación</span>
+        </div>
+        <div class="checklist">
+            <div class="check-item"><i class="fa-regular fa-square-check"></i> ¿He incluido mis datos y los del destinatario?</div>
+            <div class="check-item"><i class="fa-regular fa-square-check"></i> ¿Uso "Estimado/a" y "Atentamente"?</div>
+            <div class="check-item"><i class="fa-regular fa-square-check"></i> ¿Explico por qué quiero ESTE puesto concreto?</div>
+            <div class="check-item"><i class="fa-regular fa-square-check"></i> ¿He evitado el "yoísmo" excesivo?</div>
+            <div class="check-item"><i class="fa-regular fa-square-check"></i> ¿Está libre de "falsos amigos" o jerga?</div>
+            <div class="check-item"><i class="fa-regular fa-square-check"></i> ¿Tiene 4 párrafos claros?</div>
+        </div>
+        <div style="text-align: center; margin-top: 50px;">
+            <p style="font-size: 24px; font-weight: 700; color: var(--primary);">¡Buena suerte con la solicitud!</p>
+        </div>
+    </div>
+
+</body>
+</html>
